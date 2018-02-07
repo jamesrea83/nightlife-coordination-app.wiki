@@ -17,9 +17,9 @@ var popupObject = {
 Adapt.trigger('notify:popup', popupObject);
 ```
 
-The popupObject has an ```_isCancellable``` property. If set to false, the popup can only be closed via the ```'notify:close'``` event. Clicking on the shadow will not close a popup when this is set to false. Defaults to ```true```
+The popupObject has an `_isCancellable` property. If set to false, the popup can only be closed via the `'notify:close'` event. Clicking on the shadow will not close a popup when this is set to false. Defaults to `true`
 
-Popup object can also be customized with a subview via the ```_view``` property.
+The popup can also be appended with a sub view via the `_view` property.
 
 ```
 var popupObject = {
@@ -86,3 +86,12 @@ var PopupView = Backbone.View.extend({
 
 });
 ```
+Event | Argument| Description
+--- | --- | ---
+`notify:popup` | |
+`notify:prompt` | |
+`notify:alert` | |
+`notify:push` | |
+`notify:pushRemoved` | |
+`notify:cancel` | |
+`notify:close` | |
