@@ -28,4 +28,61 @@ var popupObject = {
     _view: new PopupView({ model: new Backbone.Model({}) })
 };
 ```
+This sub view can be fully configured:
 
+```
+var PopupView = Backbone.View.extend({
+
+  events: {
+    "click button.cancel": "onCancelClick",
+    "click button.close": "onCloseClick"
+  },
+
+  onCancelClick: function() {
+    console.log("SUBNOTIFY: button.cancel clicked");
+    Adapt.trigger("notify:cancel");
+  },
+
+  onCloseClick: function() {
+    console.log("SUBNOTIFY: button.close clicked");
+    Adapt.trigger("notify:close");
+  },
+
+  initialize: function() {
+    console.log("SUBNOTIFY: initialized");
+    this.listenToOnce(Adapt, {
+      "notify:opened": this.onOpened,
+      "notify:closed": this.onClosed,
+      "notify:cancelled": this.onCancelled
+    });
+    this.render();
+  },
+
+  render: function() {
+    this.$el.append("this is a sub view <button class='cancel'>click here to cancel</button><button class='close'>click here to close</button>");
+  },
+
+  onOpened: function(notifyView) {
+    // notifyView.subView === this
+    if (notifyView.subView.cid !== this.cid) return;
+    console.log("SUBNOTIFY: opened");
+  },
+
+  onClosed: function() {
+    // called when notify is closed
+    console.log("SUBNOTIFY: closed");
+  },
+
+  onCancelled: function() {
+    // called when notify is cancelled
+    console.log("SUBNOTIFY: cancelled");
+  },
+
+  remove: function() {
+    // called when notify is closed
+    console.log("SUBNOTIFY: removed");
+    Backbone.View.prototype.remove.apply(this, arguments);
+  }
+
+});
+```
