@@ -8,7 +8,7 @@ Adapt has an internal notifications system and can trigger four types of notific
 * Push - Used to push an unobtrusive message to the learner. Similar to Mac OS growl. Only two push notifications are displayed at once whilst the others are push into a queue.
 
 How to activate a popup:
-```
+```js
 var popupObject = {
     title: "Popup title",
     body: "This is a popup to add additional information - please close me by pressing the 'x'"
@@ -17,11 +17,17 @@ var popupObject = {
 Adapt.trigger('notify:popup', popupObject);
 ```
 
-The popupObject has an `_isCancellable` property. If set to false, the popup can only be closed via the `'notify:close'` event. Clicking on the shadow will not close a popup when this is set to false. Defaults to `true`
+The popupObject has an `_isCancellable` property. If set to `false`:
+* the popup can only be closed via the `notify:close` event.
+* the cancel button will be removed. 
+* clicking on the shadow will not close the popup
+* triggering the `notify:cancel` event will not close the popup. 
+
+`_isCancellable` defaults to `true`
 
 The popup can also be appended with a sub view via the `_view` property.
 
-```
+```js
 var popupObject = {
     "title": "this is a text",
     "_isCancellable": false,
@@ -30,7 +36,7 @@ var popupObject = {
 ```
 This sub view can be fully configured:
 
-```
+```js
 var PopupView = Backbone.View.extend({
 
   events: {
@@ -86,6 +92,8 @@ var PopupView = Backbone.View.extend({
 
 });
 ```
+#### Notify Events
+
 Event | Argument| Description
 --- | --- | ---
 `notify:popup` | |
@@ -95,3 +103,6 @@ Event | Argument| Description
 `notify:pushRemoved` | |
 `notify:cancel` | |
 `notify:close` | |
+`notify:closed` | |
+`notify:cancelled` | |
+`notify:opened` | |
