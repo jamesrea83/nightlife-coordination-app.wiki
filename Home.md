@@ -124,9 +124,10 @@ Event | Argument | Description
 `notify:prompt` | `promptObject` | Triggers a prompt popup
 `notify:alert` | `alertObject` | Triggers an alert popup
 `notify:push` | `pushObject` | Triggers a push popup
+`notify:pushShown` | | Triggers when a push popup is displayed
 `notify:pushRemoved` | | Triggers when a push popup is clicked by the user
-`notify:cancel` | | Triggered by cancel button or clicking on popup shadow. Disabled by setting `_isCancellable:false`
+`notify:opened` | | Triggered when popup is opened
 `notify:close` | | Triggered by close button. Will work even when `_isCancellable:false` is set
-`notify:closed` | | Triggers when `closeNotify()` is run.
-`notify:cancelled` | | Triggers when `cancelNotify()` is run.
-`notify:opened` | | Triggered when popup is opened.
+`notify:closed` | | Triggers when `closeNotify()` is run
+`notify:cancel` | | Triggered by cancel button or clicking on popup shadow. Disabled by setting `_isCancellable:false`
+`notify:cancelled` | | Triggers when `cancelNotify()` is run
