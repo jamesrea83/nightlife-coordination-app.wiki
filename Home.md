@@ -92,17 +92,41 @@ var PopupView = Backbone.View.extend({
 
 });
 ```
+
+How to activate an alert:
+
+```js
+var alertObject = {
+    title: "Alert",
+    body: "Oops - looks like you've not passed this assessment. Please try again.",
+    confirmText: "Ok",
+    _isCancellable: false,
+    _callbackEvent: "assessment:notPassedAlert",
+    _showIcon: true
+};
+
+Adapt.trigger('notify:alert', alertObject);
+```
+The alertObject has two specific properties. `confirmText` allows you to change the text of the confirm button presented in the alert popup. This button will dismiss the popup even if `_isCancellable: false` is set.
+
+`_callbackEvent` allows you to specify an event that will be triggered when the confirmText button is clicked. In the above example, we would want our code to be listening for the `assessment:notPassedAlert` event.
+```js
+Adapt.on('assessment:notPassedAlert', function() {
+    //do something
+})
+```
+
 #### Notify Events
 
-Event | Argument| Description
+Event | Argument | Description
 --- | --- | ---
-`notify:popup` | |
-`notify:prompt` | |
-`notify:alert` | |
-`notify:push` | |
-`notify:pushRemoved` | |
-`notify:cancel` | |
-`notify:close` | |
-`notify:closed` | |
-`notify:cancelled` | |
-`notify:opened` | |
+`notify:popup` | `popupObject` | Triggers a popup
+`notify:prompt` | `promptObject` | Triggers a prompt popup
+`notify:alert` | `alertObject` | Triggers an alert popup
+`notify:push` | `pushObject` | Triggers a push popup
+`notify:pushRemoved` | | Triggers when a push popup is clicked by the user
+`notify:cancel` | | Triggered by cancel button or clicking on popup shadow. Disabled by setting `_isCancellable:false`
+`notify:close` | | Triggered by close button. Will work even when `_isCancellable:false` is set
+`notify:closed` | | Triggers when `closeNotify()` is run.
+`notify:cancelled` | | Triggers when `cancelNotify()` is run.
+`notify:opened` | | Triggered when popup is opened.
