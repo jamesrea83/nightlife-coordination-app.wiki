@@ -120,10 +120,10 @@ Adapt.on('assessment:notPassedAlert', function() {
 
 Event | Argument | Description
 --- | --- | ---
-`notify:popup` | `popupObject` | Triggers a popup
-`notify:prompt` | `promptObject` | Triggers a prompt popup
-`notify:alert` | `alertObject` | Triggers an alert popup
-`notify:push` | `pushObject` | Triggers a push popup
+`notify:popup` | `popupObject = {title: "Popup Title", body: "Body"}` | Triggers a popup
+`notify:prompt` | `promptObject = {_prompts: [{promptText: "Yes", _callbackEvent: "event"}]}` | Triggers a prompt popup
+`notify:alert` | `alertObject = {confirmText: "OK", _callbackEvent: "event"}` | Triggers an alert popup
+`notify:push` | `pushObject = {_timeout: 5000, _callbackEvent: "pushNotify:clicked"}` | Triggers a push popup
 `notify:pushShown` | | Triggers when a push popup is displayed
 `notify:pushRemoved` | | Triggers when a push popup is clicked by the user
 `notify:opened` | | Triggered when popup is opened
